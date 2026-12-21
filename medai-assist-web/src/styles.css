@@ -1,0 +1,33 @@
+:root { --ink: #17242b; --line: #d5dee2; --accent: #0b6e69; --bg: #f5f7f8; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
+nav { display: flex; gap: 8px; align-items: center; padding: 10px 16px; background: #fff; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+nav b { margin-right: 12px; }
+main { max-width: 860px; margin: 0 auto; padding: 16px; }
+button, input, select, textarea { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: inherit; max-width: 100%; }
+button { cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+button.active, .composer button, .grid > button, .login button { background: var(--accent); color: #fff; border-color: var(--accent); }
+button.link { border: 0; padding: 0; color: var(--accent); background: none; }
+.warning { background: #fff4d6; text-align: center; font-size: 14px; padding: 4px 16px; }
+.error { color: #a4262c; overflow-wrap: anywhere; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: space-between; margin-bottom: 8px; }
+.card, .msg, article { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin-bottom: 10px; overflow-wrap: anywhere; }
+.card p { white-space: pre-wrap; }
+.msg.user { background: #e3f1f0; white-space: pre-wrap; }
+.meta { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: #5a6a72; }
+.composer { display: flex; gap: 8px; align-items: end; }
+.composer textarea { flex: 1; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+.grid textarea { grid-column: 1 / -1; }
+.login { max-width: 320px; margin: 15vh auto; padding: 16px; display: grid; gap: 10px; }
+table { width: 100%; border-collapse: collapse; margin-bottom: 10px; background: #fff; }
+th, td { border: 1px solid var(--line); padding: 6px; text-align: left; }
+.poster { columns: 2 300px; }
+.poster h1 { column-span: all; text-align: center; }
+.poster h2 { break-after: avoid; color: var(--accent); }
+@media print {
+  nav, .warning, .no-print { display: none !important; }
+  body { background: #fff; }
+  article { border: 0; }
+}
